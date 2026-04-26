@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ✨</title>
+    <style>
+        /* Motivational Cloud Theme */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            transition: all 0.5s ease;
+            border: 2px solid white;
+        }
+
+        /* Cloud Text Design */
+        .cloud-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 50px 50px 50px 50px; /* Cloud-like shape */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cloud-card:nth-child(2) { animation-delay: 1s; }
+        .cloud-card:nth-child(3) { animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 { color: #4a90e2; font-size: 1.5rem; }
+        p { color: #5a6c7d; line-height: 1.6; font-weight: 500; margin: 0; }
+        
+        input {
+            padding: 12px 20px;
+            width: 80%;
+            border: 2px solid #a1c4fd;
+            border-radius: 25px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        button:hover { background: #357abd; transform: scale(1.05); }
+
+        .hidden { display: none; }
+        .emoji-heart { color: #ff6b6b; font-size: 1.2rem; }
+        .big-emoji { font-size: 2.5rem; display: block; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="container">
+        <h2>Hay cutie, write your name! ✨</h2>
+        <input type="text" id="nameInput" placeholder="Enter name here...">
+        <br>
+        <button onclick="checkName()">Enter</button>
+        <p id="errorMsg" style="color: #ff6b6b; margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <div id="screen2" class="container hidden">
+        <div class="cloud-card">
+            <p>Hey… I know exams are stressing you out right now, but I just want you to remember that you’ve already done so much. You don’t need to be perfect, just give your best like you always do. I believe in you, even when you don’t. <span class="emoji-heart">❤️</span></p>
+        </div>
+
+        <div class="cloud-card">
+            <p>I hate seeing you this stressed. You deserve to feel calm and confident, not anxious. No exam can define how amazing and capable you are… just don’t forget that, okay? <span class="emoji-heart">✨</span></p>
+        </div>
+
+        <div class="cloud-card">
+            <p>Khush rha kroo achi lgti ho aise dukhi Mt rha kroo betuuuuu mjhe acha ni lgta <span class="emoji-heart">🎀</span></p>
+        </div>
+
+        <div id="optionsSet1" style="margin-top: 20px;">
+            <button onclick="handleStressed()">Hey cutie, why are u stressed?</button>
+            <button onclick="handleAreYouOk()">Are u ok?</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="container hidden">
+        <h2 id="screen3Text"></h2>
+        <span id="screen3Emoji" class="big-emoji"></span>
+        
+        <div id="finalOptions" class="hidden">
+            <button onclick="handleYes()">Haa</button>
+            <button onclick="handleNo()">Naa</button>
+        </div>
+    </div>
+
+    <script>
+        function checkName() {
+            const name = document.getElementById('nameInput').value.trim().toLowerCase();
+            const error = document.getElementById('errorMsg');
+
+            if (name === "diya") {
+                document.getElementById('screen1').classList.add('hidden');
+                document.getElementById('screen2').classList.remove('hidden');
+            } else {
+                error.innerText = "Are cutiee apna nam likho";
+            }
+        }
+
+        function handleAreYouOk() {
+            alert("You are not cutie i am observing click on other option");
+        }
+
+        function handleStressed() {
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.remove('hidden');
+            document.getElementById('screen3Text').innerText = "Kya reason hai mujhe bhi nhi bataogi? 😟\n\nBatao n plsss bataogi?";
+            document.getElementById('screen3Emoji').innerText = "🥺";
+            document.getElementById('finalOptions').classList.remove('hidden');
+        }
+
+        function handleNo() {
+            document.getElementById('screen3Text').innerText = "Batana padega peecha nhi chorunga!";
+            document.getElementById('screen3Emoji').innerText = "😊";
+            document.getElementById('finalOptions').innerHTML = '<button onclick="handleYes()">Theek hai, batati hoon ❤️</button>';
+        }
+
+        function handleYes() {
+            document.getElementById('screen3Text').innerText = "My contact number: 6396453723. Call kro!";
+            document.getElementById('screen3Emoji').innerText = "📞";
+            document.getElementById('finalOptions').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
